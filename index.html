@@ -1,0 +1,1290 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Шлях Антона — 26 років</title>
+    <meta
+      name="description"
+      content="Сувій шинобі зі смт Тростянець. З 26-м, Антоне!"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Manrope:wght@400;600;800&family=Caveat:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- welcome / audio-unlock modal -->
+    <div
+      class="music-modal on"
+      id="music-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="mm-title"
+    >
+      <div class="mm-inner">
+        <div class="mm-headband" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <circle
+              cx="100"
+              cy="100"
+              r="46"
+              fill="none"
+              stroke="#f3d34a"
+              stroke-width="5"
+            />
+            <path
+              d="M100 62 L100 138"
+              stroke="#f3d34a"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <path
+              d="M100 95 L112 83"
+              stroke="#f3d34a"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <path
+              d="M100 110 L88 98"
+              stroke="#f3d34a"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+        <p class="mm-kicker">🎼 сувій шинобі</p>
+        <h2 id="mm-title">Увімкнути звук?</h2>
+        <p class="mm-desc">
+          Шакухачі-флейта, низький барабан, трохи чакри. Без звуку —
+          <b>не та чакра</b>.
+        </p>
+        <div class="mm-buttons">
+          <button class="btn" id="mm-yes" type="button">
+            🎵 Так, увімкнути
+          </button>
+          <button class="btn ghost" id="mm-no" type="button">
+            тихо, без музики
+          </button>
+        </div>
+        <p class="mm-hint">(перемкнути завжди можна у кутку ↗)</p>
+      </div>
+    </div>
+
+    <!-- music toggle -->
+    <button
+      class="music-toggle"
+      id="music-toggle"
+      type="button"
+      aria-label="Музика"
+    >
+      <span class="mt-icon">🎵</span>
+      <span class="mt-text">music: off</span>
+      <span class="mt-waves"><i></i><i></i><i></i></span>
+    </button>
+
+    <!-- BOOM flash layer -->
+    <div class="boom-flash" aria-hidden="true"></div>
+
+    <!-- Mountain reveal overlay -->
+    <div class="mountain-reveal" aria-hidden="true">
+      <svg
+        class="mountain-sky"
+        viewBox="0 0 1600 900"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1a0630" />
+            <stop offset="0.25" stop-color="#5a1420" />
+            <stop offset="0.5" stop-color="#c24a18" />
+            <stop offset="0.68" stop-color="#f3a83a" />
+            <stop offset="0.82" stop-color="#f3d34a" />
+            <stop offset="1" stop-color="#2a1208" />
+          </linearGradient>
+          <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#fff6c0" stop-opacity="1" />
+            <stop offset="0.3" stop-color="#f3d34a" stop-opacity="0.9" />
+            <stop offset="0.6" stop-color="#e8641a" stop-opacity="0.4" />
+            <stop offset="1" stop-color="#e8641a" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="url(#skyGrad)" />
+        <!-- sun glow -->
+        <circle cx="800" cy="560" r="260" fill="url(#sunGlow)">
+          <animate
+            attributeName="r"
+            values="260;290;260"
+            dur="4s"
+            repeatCount="indefinite"
+          />
+        </circle>
+        <circle cx="800" cy="560" r="110" fill="#fff6c0" opacity="0.95" />
+        <!-- back mountains -->
+        <path
+          d="M0 620 L180 460 L320 520 L480 420 L640 500 L820 380 L980 470 L1180 420 L1360 510 L1600 460 L1600 900 L0 900 Z"
+          fill="#3a1820"
+          opacity="0.55"
+        />
+        <!-- mid mountains -->
+        <path
+          d="M0 720 L140 580 L300 640 L460 540 L620 620 L780 520 L960 610 L1140 550 L1320 640 L1500 570 L1600 630 L1600 900 L0 900 Z"
+          fill="#1a0b12"
+          opacity="0.85"
+        />
+        <!-- front mountains -->
+        <path
+          d="M0 820 L200 680 L380 760 L560 660 L740 750 L920 670 L1100 750 L1280 680 L1460 760 L1600 700 L1600 900 L0 900 Z"
+          fill="#060203"
+        />
+        <!-- distant birds -->
+        <g fill="none" stroke="#0a0506" stroke-width="2">
+          <path d="M310 250 q10 -8 20 0 q10 -8 20 0" />
+          <path d="M420 200 q8 -6 16 0 q8 -6 16 0" />
+          <path d="M1100 240 q10 -8 20 0 q10 -8 20 0" />
+        </g>
+      </svg>
+
+      <div class="mountain-figure">
+        <img src="assets/IMG_6940.jpeg" alt="Антон у лісі" />
+        <div class="figure-ring"></div>
+      </div>
+
+      <div class="mountain-text">
+        <p class="mt-kicker">наступний розділ</p>
+        <h2 class="mt-title">Це тільки початок</h2>
+        <p class="mt-sub">IT'S ONLY THE BEGINNING</p>
+        <p class="mt-cred">— Антонобі, 26</p>
+      </div>
+
+      <button class="mt-close" id="mt-close" type="button" aria-label="Закрити">
+        ×
+      </button>
+    </div>
+
+    <!-- tailed beast bomb layer -->
+    <div class="biju-layer" aria-hidden="true"></div>
+
+    <!-- chakra scroll progress bar -->
+    <div class="chakra-bar" aria-hidden="true"><span></span></div>
+
+    <!-- rasengan cursor -->
+    <div class="rasengan" aria-hidden="true">
+      <div class="rasengan-core"></div>
+      <div class="rasengan-ring r1"></div>
+      <div class="rasengan-ring r2"></div>
+    </div>
+
+    <!-- floating jellies & leaves -->
+    <div class="gum-rain" aria-hidden="true"></div>
+
+    <!-- shuriken throws layer -->
+    <div class="shuriken-rain" aria-hidden="true"></div>
+
+    <!-- jutsu burst layer (for clicks) -->
+    <div class="jutsu-layer" aria-hidden="true"></div>
+
+    <!-- dattebayo bubble layer -->
+    <div class="dattebayo-layer" aria-hidden="true"></div>
+
+    <!-- sakura petals on finale -->
+    <div class="petals" aria-hidden="true"></div>
+
+    <!-- sharingan transition overlay -->
+    <div class="sharingan-overlay" aria-hidden="true">
+      <div class="sharingan-eye">
+        <div class="sharingan-pupil"></div>
+        <div class="sharingan-tomoe t1"></div>
+        <div class="sharingan-tomoe t2"></div>
+        <div class="sharingan-tomoe t3"></div>
+      </div>
+    </div>
+
+    <!-- Hero / Opening scroll -->
+    <header class="hero">
+      <div class="kurama-aura" aria-hidden="true"></div>
+      <div class="shuriken-orbit" aria-hidden="true">
+        <span class="shuriken s1">✦</span>
+        <span class="shuriken s2">✦</span>
+        <span class="shuriken s3">✦</span>
+        <span class="shuriken s4">✦</span>
+        <span class="shuriken s5">✦</span>
+      </div>
+
+      <div class="headband" aria-hidden="true">
+        <svg viewBox="0 0 200 200" class="leaf">
+          <defs>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="1.5" result="b" />
+              <feMerge>
+                <feMergeNode in="b" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <g filter="url(#glow)">
+            <path
+              d="M100 40 C 70 70, 55 100, 70 135 C 85 160, 115 160, 130 135 C 145 100, 130 70, 100 40 Z"
+              fill="none"
+              stroke="#f3d34a"
+              stroke-width="6"
+            />
+            <path
+              d="M100 55 L100 145"
+              stroke="#f3d34a"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M100 95 L115 80"
+              stroke="#f3d34a"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <path
+              d="M100 115 L85 100"
+              stroke="#f3d34a"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+          </g>
+        </svg>
+      </div>
+      <p class="pretitle">Сувій шинобі · Прихований Лист Тростянця</p>
+      <h1 class="title" data-text="Шлях Антона">Шлях&nbsp;Антона</h1>
+      <p class="subtitle">26 років, лисий блиск і Марічка.</p>
+      <a href="#intro" class="scroll-cue">Розгорнути сувій ↓</a>
+    </header>
+
+    <!-- FULLSCREEN INTRO / PROLOGUE -->
+    <section id="intro" class="intro-full">
+      <div class="intro-bg" aria-hidden="true">
+        <div class="ink-orb o1"></div>
+        <div class="ink-orb o2"></div>
+        <div class="ink-orb o3"></div>
+        <div class="intro-kanji">忍</div>
+      </div>
+      <div class="intro-inner">
+        <p class="intro-prelude">
+          <span>П</span><span>р</span><span>о</span><span>л</span><span>о</span
+          ><span>г</span>
+        </p>
+        <p class="intro-text" data-split>
+          У давньому літописі Села Прихованого Листа
+          <span class="intro-note">(офіційна назва — смт Тростянець)</span>
+          записано ім'я одного ґеніна, що виріс у могутнього шинобі
+          <b class="hl">Національної гвардії</b>, батальйону
+          <b class="hl">«Свобода»</b>.
+        </p>
+        <p class="intro-text second" data-split>
+          Цей сувій — твій, Антоне. Прогортай його повільно, з
+          <b class="hl jelly">желейкою</b> в зубах.
+        </p>
+        <a href="#chapter-1" class="scroll-cue ghost-cue">Далі ↓</a>
+      </div>
+    </section>
+
+    <!-- WISDOM 1 -->
+    <section class="wisdom-slate" data-speaker="kakashi">
+      <div class="wisdom-inner">
+        <div class="wisdom-mask" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <circle
+              cx="60"
+              cy="60"
+              r="48"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+            />
+            <path
+              d="M30 55 Q60 30, 90 55"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+            />
+            <circle cx="48" cy="62" r="5" fill="currentColor" />
+            <circle cx="72" cy="62" r="5" fill="currentColor" />
+            <path
+              d="M32 78 Q60 95, 88 78"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+            />
+          </svg>
+        </div>
+        <blockquote>
+          «Ті, хто порушують правила — сміття. Але ті, хто кидають своїх —
+          <b>гірше за сміття</b>.»
+        </blockquote>
+        <cite>— Какаші-сенсей</cite>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1 — GENIN -->
+    <section class="chapter" data-rank="1">
+      <div class="rank-marker">
+        <span class="kanji">下忍</span>
+        <span class="rank-label">Ранг I · Ґенін</span>
+        <span class="rank-sub">Витоки · смт Тростянець</span>
+      </div>
+      <div class="chapter-body reverse">
+        <div class="chapter-text">
+          <h2>Син Південного Бугу</h2>
+          <p>
+            Народжений у <b>Тростянець</b>, у краю, де небо високе, а люди —
+            вперті. Ще з юних літ знав три істини:
+          </p>
+          <ol class="three-truths">
+            <li>Гітарний акорд лікує душу.</li>
+            <li>Розумна книжка лікує голову.</li>
+            <li><b>Желейка</b> лікує все інше.</li>
+          </ol>
+          <p>
+            Перша техніка, яку опанував: <em>Дзюцу нескінченних желейок</em>.
+            Кажуть, його чакра має смак акули, ведмедика і кислого лайма.
+          </p>
+
+          <aside class="callout vinnytsia">
+            <span class="callout-label">🏙️ Тростянець · факти</span>
+            <p>
+              Селище міського типу, де всі одне одного знають в обличчя, де
+              після 9-ї вечора залишається тільки місяць, пара собак і запах
+              шоколадної фабрики «Корона» на пів кварталу. Саме тут Антон і
+              заряджав стартову чакру: повітря з какао + 200г желейок = повна
+              шкала. До речі, перше, що побачило його майбутню лисину — вітринне
+              скло магазину навпроти дому. Не сказало нікому.
+            </p>
+          </aside>
+        </div>
+        <figure class="photo tilt-l big">
+          <img src="assets/IMG_8476.jpeg" alt="Портрет Антона" loading="lazy" />
+          <figcaption>Отаке личко не підробиш</figcaption>
+        </figure>
+      </div>
+
+      <div class="video-block">
+        <video autoplay muted loop playsinline controls preload="metadata">
+          <source src="assets/IMG_1121.mp4" type="video/mp4" />
+        </video>
+        <p class="video-cap">архівне відео · ще та епоха</p>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 — CHŪNIN (slim intro) -->
+    <section class="chapter" data-rank="2">
+      <div class="rank-marker">
+        <span class="kanji">中忍</span>
+        <span class="rank-label">Ранг II · Чюнін</span>
+        <span class="rank-sub">Шлях воїна</span>
+      </div>
+      <div class="chapter-body">
+        <div class="chapter-text">
+          <h2>Сім технік, сотні історій</h2>
+          <p>
+            Справжній шинобі колекціонує техніки так само, як інші — магніти на
+            холодильник з дурнуватими написами. Антон зібрав сім. Кожна — з
+            характером, сертифікатом і як мінімум одним свідком.
+          </p>
+          <p class="aside">
+            Прокрутити далі — і кожна розкриється окремою сторінкою.
+          </p>
+        </div>
+        <figure class="photo tilt-r big">
+          <img
+            src="assets/IMG_3865.jpeg"
+            alt="Антон грає на гітарі"
+            loading="lazy"
+          />
+          <figcaption>Ґітар-ґірі в дії</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- PANEL · Сім технік Антона -->
+    <section class="panel panel-tech" data-panel="tech">
+      <div class="panel-bg-kanji">技</div>
+      <div class="panel-inner">
+        <header class="panel-head">
+          <p class="panel-kicker">розділ · Чюнін</p>
+          <h2 class="panel-title" data-split>Сім технік Антона</h2>
+          <p class="panel-sub">
+            кожна — з сертифікатом і як мінімум одним свідком
+          </p>
+        </header>
+        <div class="tech-grid">
+          <article class="tech-card" style="--tcol: #e8641a">
+            <div class="tech-glow"></div>
+            <div class="tech-icon">🎸</div>
+            <span class="tech-kanji">刀</span>
+            <h3>Ґітар-ґірі</h3>
+            <p>Струни розсікають тишу казарми. Не рекомендовано о 02:30.</p>
+          </article>
+          <article class="tech-card" style="--tcol: #005bbb">
+            <div class="tech-glow"></div>
+            <div class="tech-icon">📚</div>
+            <span class="tech-kanji">書</span>
+            <h3>Бібліо-но-дзюцу</h3>
+            <p>
+              Читає розумні книжки, поки інші скролять. Потім переказує — чи
+              просили, чи ні.
+            </p>
+          </article>
+          <article class="tech-card" style="--tcol: #7a7a7a">
+            <div class="tech-glow"></div>
+            <div class="tech-icon">💪</div>
+            <span class="tech-kanji">筋</span>
+            <h3>Залізна Сенсація</h3>
+            <p>
+              Новий шлях — качалка. М'язи ростуть швидше, ніж волосся (що, втім,
+              не складно).
+            </p>
+          </article>
+          <article class="tech-card glow-gold" style="--tcol: #f3d34a">
+            <div class="tech-glow"></div>
+            <div class="tech-icon">✨</div>
+            <span class="tech-kanji">光</span>
+            <h3>Техніка Лисого Сяйва</h3>
+            <p>
+              Офіційно — бойовий маяк. Неофіційно — засліплює ворога на 300м у
+              сонячний день.
+            </p>
+          </article>
+          <article class="tech-card" style="--tcol: #e8326b">
+            <div class="tech-glow"></div>
+            <div class="tech-icon">🍬</div>
+            <span class="tech-kanji">糖</span>
+            <h3>Чакра желейки</h3>
+            <p>
+              Нескінченне джерело енергії. Форма має значення: акули > ведмедики
+              > усе інше.
+            </p>
+          </article>
+          <article class="tech-card" style="--tcol: #ffd500">
+            <div class="tech-glow"></div>
+            <div class="tech-icon">🇺🇦</div>
+            <span class="tech-kanji">国</span>
+            <h3>Прапор-но-дзюцу</h3>
+            <p>
+              Синьо-жовта аура навколо, завжди. Радіус дії — від Тростянця і
+              далі.
+            </p>
+          </article>
+          <article class="tech-card mega" style="--tcol: #b3261e">
+            <div class="tech-glow"></div>
+            <div class="tech-icon">💛</div>
+            <span class="tech-kanji">愛</span>
+            <h3>Техніка Марічки</h3>
+            <p>
+              Найновіша. Найпотужніша. На стадії опанування (але симптоми вже є:
+              усміхається в телефон).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL · Стадії прокачки -->
+    <section class="panel panel-gym" data-panel="gym">
+      <div class="panel-bg-kanji">筋</div>
+      <div class="panel-inner">
+        <header class="panel-head">
+          <p class="panel-kicker">качалка · хроніка</p>
+          <h2 class="panel-title" data-split>Стадії прокачки</h2>
+          <p class="panel-sub">задокументовано, підтверджено, переглянуто</p>
+        </header>
+        <div class="stage-grid">
+          <article class="stage-card" data-stage="1">
+            <span class="stage-num">01</span>
+            <div class="stage-icon">💪</div>
+            <h3>День 1</h3>
+            <p>«Та чо там, 3 підходи по 10». Впевненість: 100%. Досвід: 0%.</p>
+          </article>
+          <span class="stage-arrow">→</span>
+          <article class="stage-card" data-stage="2">
+            <span class="stage-num">02</span>
+            <div class="stage-icon">🥄</div>
+            <h3>День 2</h3>
+            <p>Не піднімає ложку. Виявляє, що дихати — це теж м'язи.</p>
+          </article>
+          <span class="stage-arrow">→</span>
+          <article class="stage-card" data-stage="3">
+            <span class="stage-num">07</span>
+            <div class="stage-icon">🧃</div>
+            <h3>День 7</h3>
+            <p>Повертається. Вже з протеїном, BCAA і свіжою філософією.</p>
+          </article>
+          <span class="stage-arrow">→</span>
+          <article class="stage-card final" data-stage="4">
+            <span class="stage-num">∞</span>
+            <div class="stage-icon">📸</div>
+            <h3>День ∞</h3>
+            <p>Фото в дзеркалі — традиція. Інстаграм здається зобов'язанням.</p>
+          </article>
+        </div>
+        <figure class="photo wide tilt-l stage-photo">
+          <img
+            src="assets/camphoto_1804928587.jpg"
+            alt="Після тренування"
+            loading="lazy"
+          />
+          <figcaption>
+            додатковий рівень: «морська зірка» — опційно, не обов'язково
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- PANEL · Графік волосся -->
+    <section class="panel panel-hair" data-panel="hair">
+      <div class="panel-bg-kanji">髪</div>
+      <div class="panel-inner">
+        <header class="panel-head">
+          <p class="panel-kicker">статистика · лонгітюдне дослідження</p>
+          <h2 class="panel-title" data-split>Графік волосся</h2>
+          <p class="panel-sub">
+            9 років спостережень · висновок: харизма — це теж товщина
+          </p>
+        </header>
+        <div class="hair-chart-wrap">
+          <svg
+            viewBox="0 0 900 380"
+            class="hair-chart-big"
+            preserveAspectRatio="xMidYMid meet"
+          >
+            <defs>
+              <linearGradient id="hgrad" x1="0" x2="1">
+                <stop offset="0" stop-color="#e8641a" />
+                <stop offset="0.5" stop-color="#b3440a" />
+                <stop offset="1" stop-color="#b3261e" />
+              </linearGradient>
+              <filter id="hglow"><feGaussianBlur stdDeviation="4" /></filter>
+            </defs>
+            <line
+              x1="70"
+              y1="320"
+              x2="860"
+              y2="320"
+              stroke="#1b1410"
+              stroke-width="2"
+            />
+            <line
+              x1="70"
+              y1="50"
+              x2="70"
+              y2="320"
+              stroke="#1b1410"
+              stroke-width="2"
+            />
+            <!-- grid -->
+            <line
+              x1="70"
+              y1="120"
+              x2="860"
+              y2="120"
+              stroke="#1b1410"
+              stroke-width="0.6"
+              stroke-dasharray="3 5"
+              opacity="0.35"
+            />
+            <line
+              x1="70"
+              y1="220"
+              x2="860"
+              y2="220"
+              stroke="#1b1410"
+              stroke-width="0.6"
+              stroke-dasharray="3 5"
+              opacity="0.35"
+            />
+            <!-- axis labels -->
+            <text
+              x="70"
+              y="345"
+              font-size="14"
+              font-family="Manrope"
+              font-weight="700"
+            >
+              18
+            </text>
+            <text
+              x="270"
+              y="345"
+              font-size="14"
+              font-family="Manrope"
+              font-weight="700"
+            >
+              20
+            </text>
+            <text
+              x="470"
+              y="345"
+              font-size="14"
+              font-family="Manrope"
+              font-weight="700"
+            >
+              22
+            </text>
+            <text
+              x="670"
+              y="345"
+              font-size="14"
+              font-family="Manrope"
+              font-weight="700"
+            >
+              24
+            </text>
+            <text
+              x="850"
+              y="345"
+              font-size="14"
+              font-family="Manrope"
+              font-weight="700"
+            >
+              26
+            </text>
+            <text
+              x="465"
+              y="370"
+              font-size="12"
+              font-family="Cinzel"
+              letter-spacing="3"
+            >
+              ВІК →
+            </text>
+            <text x="30" y="60" font-size="20">🦱</text>
+            <text x="30" y="325" font-size="20">✨</text>
+            <!-- head markers -->
+            <g class="head-mark" transform="translate(90, 80)">
+              <circle r="22" fill="#f5d7b0" />
+              <path
+                d="M-22 -6 Q -18 -26, 0 -22 Q 18 -26, 22 -6 Q 16 -14, 0 -14 Q -16 -14, -22 -6 Z"
+                fill="#3a2a20"
+              />
+              <text
+                x="0"
+                y="30"
+                font-size="10"
+                font-family="Manrope"
+                font-weight="700"
+                text-anchor="middle"
+              >
+                18 · фул-стек
+              </text>
+            </g>
+            <g class="head-mark" transform="translate(300, 160)">
+              <circle r="22" fill="#f5d7b0" />
+              <path
+                d="M-22 -6 Q -14 -20, 0 -18 Q 14 -20, 22 -6 Q 14 -12, 0 -12 Q -14 -12, -22 -6 Z"
+                fill="#5a3a2a"
+              />
+              <text
+                x="0"
+                y="30"
+                font-size="10"
+                font-family="Manrope"
+                font-weight="700"
+                text-anchor="middle"
+              >
+                20 · ґеральт
+              </text>
+            </g>
+            <g class="head-mark" transform="translate(500, 220)">
+              <circle r="22" fill="#f5d7b0" />
+              <path
+                d="M-16 -4 Q -10 -16, 0 -14 Q 10 -16, 16 -4"
+                stroke="#7a5a3a"
+                stroke-width="3"
+                fill="none"
+              />
+              <text
+                x="0"
+                y="30"
+                font-size="10"
+                font-family="Manrope"
+                font-weight="700"
+                text-anchor="middle"
+              >
+                22 · стратег
+              </text>
+            </g>
+            <g class="head-mark" transform="translate(700, 270)">
+              <circle r="22" fill="#f5d7b0" />
+              <circle
+                r="22"
+                fill="none"
+                stroke="#f3d34a"
+                stroke-width="1"
+                opacity="0.5"
+              />
+              <text
+                x="0"
+                y="30"
+                font-size="10"
+                font-family="Manrope"
+                font-weight="700"
+                text-anchor="middle"
+              >
+                24 · майже
+              </text>
+            </g>
+            <g class="head-mark final" transform="translate(850, 305)">
+              <circle r="22" fill="#f5d7b0" />
+              <circle
+                r="32"
+                fill="none"
+                stroke="#f3d34a"
+                stroke-width="2"
+                opacity="0.6"
+              >
+                <animate
+                  attributeName="r"
+                  values="26;34;26"
+                  dur="2.5s"
+                  repeatCount="indefinite"
+                />
+                <animate
+                  attributeName="opacity"
+                  values="0.7;0.2;0.7"
+                  dur="2.5s"
+                  repeatCount="indefinite"
+                />
+              </circle>
+              <text
+                x="0"
+                y="30"
+                font-size="10"
+                font-family="Manrope"
+                font-weight="700"
+                text-anchor="middle"
+              >
+                26 · ХОКАҐЕ
+              </text>
+            </g>
+            <!-- trend path -->
+            <path
+              class="hair-path"
+              d="M90 80 Q 200 120, 300 160 T 500 220 T 700 270 T 850 305"
+              fill="none"
+              stroke="url(#hgrad)"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+        <p class="hair-legend">
+          висновок: волосся ↓ — харизма ↑. математично неминуче.
+        </p>
+      </div>
+    </section>
+
+    <!-- PANEL · Желейкова шкала -->
+    <section class="panel panel-jelly" data-panel="jelly">
+      <div class="panel-bg-kanji">糖</div>
+      <div class="panel-inner">
+        <header class="panel-head">
+          <p class="panel-kicker">шкала смаку · офіційний рейтинг</p>
+          <h2 class="panel-title" data-split>Желейкова шкала</h2>
+          <p class="panel-sub">
+            складено під час обстрілу · оскарженню не підлягає
+          </p>
+        </header>
+        <div class="tier-list">
+          <div class="tier" data-tier="SS">
+            <span class="tier-label">SS</span>
+            <div class="tier-items">
+              <span class="tier-item">🦈 Акули</span>
+            </div>
+            <span class="tier-note">священно. не чіпай</span>
+          </div>
+          <div class="tier" data-tier="S">
+            <span class="tier-label">S</span>
+            <div class="tier-items">
+              <span class="tier-item">🐻 Ведмедики</span>
+              <span class="tier-item">🐟 Рибки</span>
+            </div>
+            <span class="tier-note">можна ділитись. з дуже близькими</span>
+          </div>
+          <div class="tier" data-tier="A">
+            <span class="tier-label">A</span>
+            <div class="tier-items">
+              <span class="tier-item">🦖 Динозаври</span>
+              <span class="tier-item">🍬 Кола-пляшки</span>
+            </div>
+            <span class="tier-note">гідно. схвалено комісією</span>
+          </div>
+          <div class="tier" data-tier="B">
+            <span class="tier-label">B</span>
+            <div class="tier-items">
+              <span class="tier-item">🐸 Жабки</span>
+              <span class="tier-item">🍡 Мармелад</span>
+            </div>
+            <span class="tier-note">нормас. не надихає, але й не ображає</span>
+          </div>
+          <div class="tier" data-tier="F">
+            <span class="tier-label">F</span>
+            <div class="tier-items">
+              <span class="tier-item">🥦 Морозиво з зеленню</span>
+              <span class="tier-item">🧄 Часник-мікс</span>
+            </div>
+            <span class="tier-note">викликає слідчу експертизу</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL · Сертифікат Лисини (full page) -->
+    <section class="panel panel-cert" data-panel="cert">
+      <div class="panel-bg-kanji">禿</div>
+      <div class="cert-full">
+        <div class="cert-border">
+          <div class="cert-corner tl">❋</div>
+          <div class="cert-corner tr">❋</div>
+          <div class="cert-corner bl">❋</div>
+          <div class="cert-corner br">❋</div>
+          <p class="cert-stamp-top">офіційний документ · не підробляється</p>
+          <p class="cert-serial">№ 26/∞ · видано сонцем</p>
+
+          <h2 class="cert-huge">Сертифікат Лисини</h2>
+          <p class="cert-subtitle">Certificate of Cranial Radiance</p>
+
+          <div class="cert-scroll">
+            <p>
+              Цим офіційно та безповоротно засвідчується, що носій справжнього
+              імені <b>Антон</b>, родом зі <b>смт Тростянець</b>, шинобі
+              батальйону <b>«Свобода»</b> Національної гвардії України,
+            </p>
+            <p>
+              є <b class="c-red">ЛИСИМ</b>,
+              <b class="c-orange">ХАРИЗМАТИЧНИМ</b>,
+              <b class="c-blue">НЕБЕЗПЕЧНИМ НА СОНЯЧНИХ ДІЛЯНКАХ</b>
+              і внесений до реєстру бойових маяків планети Земля.
+            </p>
+          </div>
+
+          <div class="cert-meta">
+            <div class="cert-meta-col">
+              <p class="cert-meta-label">Видано</p>
+              <p class="cert-meta-value">Сонцем</p>
+            </div>
+            <div class="cert-seal-big">
+              <div class="seal-inner">
+                <span>SOL · 26</span>
+              </div>
+            </div>
+            <div class="cert-meta-col">
+              <p class="cert-meta-label">Термін</p>
+              <p class="cert-meta-value">Довічно</p>
+            </div>
+          </div>
+
+          <div class="cert-sigs">
+            <div class="sig-col">
+              <span class="sig-line"></span>
+              <p>Антонобі-сенсей</p>
+            </div>
+            <div class="sig-col">
+              <span class="sig-line"></span>
+              <p>Побратим</p>
+            </div>
+            <div class="sig-col">
+              <span class="sig-line"></span>
+              <p>Марічка <span class="m-heart">♥</span></p>
+            </div>
+          </div>
+
+          <p class="cert-fine">
+            апеляції розглядаються у відділенні «у сусідньому селі» · робочі
+            години: ніколи
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WISDOM 2 -->
+    <section class="wisdom-slate dark" data-speaker="jiraiya">
+      <div class="wisdom-inner">
+        <div class="wisdom-mask" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <path
+              d="M30 45 L50 30 L70 30 L90 45 L82 75 L60 90 L38 75 Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+            />
+            <path
+              d="M50 50 L55 65 M70 50 L65 65"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <circle cx="55" cy="58" r="2" fill="currentColor" />
+            <circle cx="65" cy="58" r="2" fill="currentColor" />
+          </svg>
+        </div>
+        <blockquote>
+          «Справжній шинобі — не той, хто ідеально виконує місію. А той, хто
+          <b>захищає те, що дороге</b>, навіть ціною всього.»
+        </blockquote>
+        <cite>— Джірая-сенсей</cite>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 — JŌNIN / WAR -->
+    <section class="chapter dark" data-rank="3">
+      <div class="rank-marker">
+        <span class="kanji">上忍</span>
+        <span class="rank-label">Ранг III · Джьонін</span>
+        <span class="rank-sub">НГУ · батальйон «Свобода»</span>
+      </div>
+      <div class="chapter-body">
+        <div class="chapter-text">
+          <h2>Побратими</h2>
+          <p>
+            Коли прийшов час, Антон відклав сувій і взяв автомат. Не ЗСУ —
+            <b>Національна гвардія України</b>, батальйон <b>«Свобода»</b>. Своя
+            справа, свої хлопці.
+          </p>
+          <p>
+            Ми бачили одне одного у найдивніших ракурсах: від ранкового підйому
+            до нічної варти. Жодна фраза не передасть те, що передає просте —
+            <em>«ти ж у курсі»</em>.
+          </p>
+          <blockquote>
+            «Той, хто ділить з тобою окоп і желейку — той і є справжня сім'я.»
+            <cite>— давня мудрість шинобі, щойно вигадана</cite>
+          </blockquote>
+          <p class="aside">
+            Побічний ефект служби: лисина стала бойовою. Офіційно зафіксовано
+            випадок, коли її блиск відбився від шолома і влучив у ворожий дрон.
+            Покровитель підрозділу — сонце.
+          </p>
+        </div>
+        <div class="photo-stack">
+          <figure class="photo big">
+            <img
+              src="assets/IMG_6940.jpeg"
+              alt="Антон у військовій формі у лісі"
+              loading="lazy"
+            />
+            <figcaption>Шиноби в зеленому маскуванні</figcaption>
+          </figure>
+          <figure class="photo tilt-l small">
+            <img
+              src="assets/IMG_1485.jpeg"
+              alt="Збір підрозділу"
+              loading="lazy"
+            />
+            <figcaption>Команда номер 7</figcaption>
+          </figure>
+          <figure class="photo tilt-r small">
+            <img src="assets/IMG_1224.jpeg" alt="Побратими" loading="lazy" />
+            <figcaption>Двоє у формі</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- WAR TIMELINE -->
+      <div class="timeline">
+        <h3 class="timeline-title">Бойовий шлях</h3>
+        <ol class="timeline-list">
+          <li class="tl-item">
+            <span class="tl-dot"></span>
+            <div class="tl-body">
+              <h4>Рубіжне</h4>
+              <p>
+                Перший справжній іспит. Тут ми вчилися, що страх — це нормально,
+                а сон — це розкіш.
+              </p>
+            </div>
+          </li>
+          <li class="tl-item emphasis">
+            <span class="tl-dot"></span>
+            <div class="tl-body">
+              <h4>Сєвєродонецьк</h4>
+              <p>
+                Місто, де години рахують інакше. Де тиша — підозріла, а жарт —
+                на вагу золота. Тут Антон отримав перший «подарунок» від цієї
+                війни — <b>поранення</b>. Лікарі сказали «ти ж у курсі, що тобі
+                пощастило?». Він сказав «у курсі», посміхнувся, і повернувся в
+                стрій.
+              </p>
+            </div>
+          </li>
+          <li class="tl-item emphasis">
+            <span class="tl-dot"></span>
+            <div class="tl-body">
+              <h4>Бахмут</h4>
+              <p>
+                Місто забрало в нас сон, нерви, три пари берців і весь запас
+                цензурних слів. А тобі влаштувало <b>друге поранення</b> — з
+                особливою театральністю, прямо в живіт (ну хто так робить,
+                правда?). Лікарі, капельниці, пів Netflix-у, перевірив усі пози
+                на лікарняному ліжку, вивчив усіх медсестер по іменах.
+                Повернувся — з шрамами, з меню столової напам'ять і 2-кратно
+                підсиленим імунітетом до нудних історій. Шинобі — це той, кого
+                гравітація відпускає першим, бо їй лінь з ним змагатися.
+              </p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-dot"></span>
+            <div class="tl-body">
+              <h4>Покровськ</h4>
+              <p>
+                Після всього — знову ти в лавах. З шрамами, з гумором, з
+                желейкою в кишені.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="photo-row">
+        <figure class="photo tilt-r small">
+          <img
+            src="assets/IMG_2911.jpeg"
+            alt="В польовій обстановці"
+            loading="lazy"
+          />
+          <figcaption>Аналіз мішеней</figcaption>
+        </figure>
+        <figure class="photo tilt-l small">
+          <img src="assets/IMG_3090.jpeg" alt="В формі" loading="lazy" />
+          <figcaption>Мультикам-кідо</figcaption>
+        </figure>
+        <figure class="photo tilt-r small">
+          <img
+            src="assets/IMG_20220511_122211_Original.jpg"
+            alt="Побратими разом"
+            loading="lazy"
+          />
+          <figcaption>Травень '22</figcaption>
+        </figure>
+      </div>
+
+      <div class="video-block">
+        <video autoplay muted loop playsinline controls preload="metadata">
+          <source src="assets/IMG_4536.mp4" type="video/mp4" />
+        </video>
+        <p class="video-cap">архів · хроніки побратимів</p>
+      </div>
+    </section>
+
+    <!-- WISDOM 3 -->
+    <section class="wisdom-slate" data-speaker="naruto">
+      <div class="wisdom-inner">
+        <div class="wisdom-mask" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <!-- naruto headband with leaf -->
+            <rect x="15" y="48" width="90" height="24" rx="3" fill="#1b1410" />
+            <circle
+              cx="60"
+              cy="60"
+              r="12"
+              fill="none"
+              stroke="#f3d34a"
+              stroke-width="2.5"
+            />
+            <path
+              d="M52 60 Q60 52, 68 60 Q60 66, 52 60"
+              fill="none"
+              stroke="#f3d34a"
+              stroke-width="2"
+            />
+            <path d="M60 54 L60 66" stroke="#f3d34a" stroke-width="1.5" />
+            <path
+              d="M15 55 L5 75 M105 55 L115 75"
+              stroke="#1b1410"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+        <blockquote>
+          «Я ніколи не відступаю від своїх слів. Це мій шлях ніндзя.
+          <b>Дан мій шлях ніндзя, датте бейо!</b>»
+        </blockquote>
+        <cite>— Удзумакі Наруто</cite>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4 — HOKAGE -->
+    <section class="chapter" data-rank="4">
+      <div class="rank-marker">
+        <span class="kanji">火影</span>
+        <span class="rank-label">Ранг IV · Хокаґе</span>
+        <span class="rank-sub">26 і Марічка</span>
+      </div>
+      <div class="chapter-body reverse">
+        <div class="chapter-text">
+          <h2>Нова чакра</h2>
+          <p>
+            На 26-й весні сувій робить поворот. З'являється вона —
+            <b>Марічка</b>. І навіть найстійкіший шинобі ловить себе на тому, що
+            перевіряє телефон частіше, ніж магазин АК. Це не слабкість. Це
+            <em>апгрейд</em>.
+          </p>
+          <p>
+            Попереду ще тисячі акордів, пачки желейок, нові підходи в качалці,
+            прочитані книжки, ранки з кавою і вечори з нею. Ми, твої побратими,
+            віримо: Хокаґе з тебе вийде кращий, ніж із Наруто. Хоча б тому, що
+            ти справжній — і ти <em>наш</em>.
+          </p>
+          <p class="aside">
+            P.S. Марічка, до речі, впевнена, що лисина тобі личить. А якщо
+            Марічка так каже — то все, офіційно, внесено в літопис. Тростянець
+            плескає в долоні. Місцеві коти схвально кивають.
+          </p>
+          <p class="wish">
+            З днем народження, брате. Живи довго, люби сильно, грай голосно, жуй
+            гучно. 🎂🍬🎸
+          </p>
+        </div>
+        <div class="photo-stack">
+          <figure class="photo tilt-r big">
+            <img
+              src="assets/IMG_6573.jpeg"
+              alt="У кав'ярні з Марічкою"
+              loading="lazy"
+            />
+            <figcaption>Та сама кав'ярня · та сама усмішка</figcaption>
+          </figure>
+          <figure class="photo tilt-l small">
+            <img src="assets/IMG_8491.jpeg" alt="З Марічкою" loading="lazy" />
+            <figcaption>Техніка Марічки</figcaption>
+          </figure>
+          <figure class="photo tilt-r small">
+            <img
+              src="assets/IMG_6284.jpeg"
+              alt="Біля акваріума"
+              loading="lazy"
+            />
+            <figcaption>Водяний стиль</figcaption>
+          </figure>
+          <figure class="photo tilt-l small">
+            <img src="assets/IMG_0035.jpeg" alt="Селфі" loading="lazy" />
+            <figcaption>В кадрі — щастя</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL · Перерва на рамен (2.png intermission) -->
+    <section class="panel panel-ramen" data-panel="ramen">
+      <div class="panel-bg-kanji">麺</div>
+      <div class="panel-inner">
+        <header class="panel-head">
+          <p class="panel-kicker">інтерлюдія · рівень: подарунки + рамен</p>
+          <h2 class="panel-title" data-split>Перерва на рамен</h2>
+          <p class="panel-sub">бо навіть Хокаґе зупиняється на другу порцію</p>
+        </header>
+        <figure class="ramen-frame">
+          <img
+            src="assets/2.png"
+            alt="Антон з подарунком Naruto і рамен-боулом"
+            loading="lazy"
+          />
+          <figcaption>
+            <span class="ramen-cap-l">ліворуч · «що там під папером?»</span>
+            <span class="ramen-cap-r">праворуч · «тепер не заважайте»</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- HOKAGE EXAM QUIZ -->
+    <section id="exam" class="exam">
+      <div class="exam-hero">
+        <div class="exam-hero-photo">
+          <img
+            src="assets/3.png"
+            alt="BELIEVE IT! Антон у формі Наруто"
+            loading="lazy"
+          />
+          <div class="believe-badge">
+            <span>BELIEVE</span>
+            <span>IT!</span>
+          </div>
+        </div>
+        <div class="exam-hero-text">
+          <span class="kanji big">試験</span>
+          <p class="exam-kicker">ранг · хокаґе</p>
+          <h2>Іспит на Хокаґе</h2>
+          <p class="exam-tag">10 питань. 1 іспит. 0 апеляцій.</p>
+          <p class="exam-tag small">
+            «ніндзя не здається. ніндзя просто бере ще одну желейку.»
+          </p>
+        </div>
+      </div>
+      <div id="quiz" class="quiz" data-state="intro">
+        <div class="quiz-intro">
+          <button id="start-quiz" class="btn">
+            Почати іспит · BELIEVE IT!
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Finale: cake + HB -->
+    <section class="finale">
+      <div class="finale-hero">
+        <div class="finale-hero-frame">
+          <img
+            src="assets/1.png"
+            alt="Антон з тортом і свічками"
+            loading="lazy"
+          />
+          <span class="finale-ribbon"><b>HAPPY BIRTHDAY</b> · ANTON · 26</span>
+        </div>
+        <p class="finale-hero-cap">
+          той самий вечір · той самий торт · той самий сміх
+        </p>
+      </div>
+
+      <div class="scroll-panel finale-panel">
+        <p class="stamp">Кінець сувою</p>
+        <h2>З 26-м!!! 🎉</h2>
+        <p class="finale-bang">З днем народження, Антоне — БРАТЕ!</p>
+
+        <div class="cake-wrap">
+          <div class="cake" id="cake">
+            <div class="cake-top">
+              <div class="candle"><div class="flame"></div></div>
+              <div class="candle"><div class="flame"></div></div>
+              <div class="candle"><div class="flame"></div></div>
+              <div class="candle"><div class="flame"></div></div>
+              <div class="candle"><div class="flame"></div></div>
+            </div>
+            <div class="cake-layer top"></div>
+            <div class="cake-layer mid"></div>
+            <div class="cake-layer bottom"></div>
+            <div class="cake-plate"></div>
+          </div>
+          <button id="sing-hb" class="btn cake-btn" type="button">
+            🎂 Заспівати Happy Birthday
+          </button>
+          <p class="cake-hint">(клацни на свічки щоб задути)</p>
+        </div>
+
+        <p class="sig">Обіймаю. Наступна глава — за тобою.</p>
+      </div>
+
+      <div class="video-block final">
+        <video autoplay muted loop playsinline controls preload="metadata">
+          <source src="assets/IMG_8533.mp4" type="video/mp4" />
+        </video>
+        <p class="video-cap">фінальне слово</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>зроблено з любов'ю і клод кодом ❤️</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
